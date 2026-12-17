@@ -7,10 +7,9 @@
 </p>
 
 <p align="center">
-  <a href="#"><img src="https://img.shields.io/badge/Next.js-14.2.3-blue?logo=nextdotjs"/></a>
+  <a href="#"><img src="https://img.shields.io/badge/Next.js-14.2.35-blue?logo=nextdotjs"/></a>
   <a href="#"><img src="https://img.shields.io/badge/Three.js-0.169.0-black?logo=three.js"/></a>
   <a href="#"><img src="https://img.shields.io/badge/MongoDB-6.6.0-green?logo=mongodb"/></a>
-  <a href="#"><img src="https://img.shields.io/badge/License-MIT-yellow.svg"/></a>
 </p>
 
 ---
@@ -45,16 +44,18 @@ A full-stack, real-time digital twin simulator of a V8 engine-powered car. This 
 
 ---
 
-### UI Flow Diagram
+## Architecture
+
+The browser calculates vehicle state from driver inputs. The simulator renders that state locally and sends snapshots to the telemetry API. The analytics page subscribes to process-local updates using server-sent events.
 
 ```mermaid
-graph LR;
-  User((User)) -->|Interacts| UI[UI Components]
-  UI -->|Controls| CarScene[3D Car Scene]
-  CarScene -->|Updates| Physics[Physics Engine]
-  Physics -->|Telemetry| Dashboard[Telemetry & Analytics]
-  UI -->|API Calls| API[Backend API]
-  API -->|Stores| DB[(MongoDB)]
+flowchart TD
+    Input["Driver controls"] --> Sim["Vehicle dynamics in the browser"]
+    Sim --> Visual["3D scene and gauges"]
+    Sim --> Push["POST /api/telemetry/push"]
+    Push --> Store["In-memory telemetry state"]
+    Store --> Stream["GET /api/telemetry"]
+    Stream --> Analytics["Live analytics dashboard"]
 ```
 
 ---
@@ -63,7 +64,7 @@ graph LR;
 
 | Layer     | Technology                                                    |
 | --------- | ------------------------------------------------------------- |
-| Frontend  | Next.js 14.2.3, React 18, Three.js 0.169.0, React Three Fiber |
+| Frontend  | Next.js 14.2.35, React 18, Three.js 0.169.0, React Three Fiber |
 | Styling   | Tailwind CSS 3.4.1, Radix UI, Lucide React                    |
 | Backend   | Node.js (API routes in Next.js), MongoDB 6.6.0                |
 | Utilities | UUID, Yarn, ESLint, PostCSS, Autoprefixer                     |
@@ -158,6 +159,8 @@ const rpm = car.calculateRPM(speed, gear, engineRunning);
 | GET    | /api/car-state     | List car states (optionally by session) |
 | GET    | /api/car-state/:id | Get specific car state                  |
 | GET    | /api/metrics       | Aggregated performance metrics          |
+| POST   | /api/telemetry/push | Accept a live telemetry snapshot |
+| GET    | /api/telemetry | Stream snapshots to analytics with server-sent events |
 
 ### Data Model
 
@@ -262,7 +265,5 @@ curl -X POST http://localhost:3000/api/car-state \
 - Export and import of simulation datasets
 
 ---
-
-## 👤 Credits & License
 
 **Developed by Mohammed Arif.**
