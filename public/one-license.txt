@@ -1,0 +1,5 @@
+2014 Koenigsegg One-1 by Ddiaz Design
+https://sketchfab.com/3d-models/2014-koenigsegg-one-1-d21c0d3ee5094938889a26d7215b91e5
+Source copy via https://github.com/Nissmo89/Supercar-Vault-3D
+Adapted for this noncommercial simulation. Meshes were regrouped, rescaled, reoriented, animated and recoloured. Original and adapted model under CC BY-NC-SA 4.0
+https://creativecommons.org/licenses/by-nc-sa/4.0/
