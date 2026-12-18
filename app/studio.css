@@ -1,0 +1,316 @@
+.twin {
+  --lime: #c2fa55;
+  background: #090d12;
+  color: #f7fafc;
+  font:
+    14px Arial,
+    sans-serif;
+  min-height: 100svh;
+  font-variant-numeric: tabular-nums;
+}
+.twin header,
+.twin nav,
+.twin button,
+.twin header a,
+.twin small,
+.twin footer,
+.graph div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.twin header {
+  height: 72px;
+  padding: 0 4%;
+  border-bottom: 1px solid #29313a;
+  gap: 25px;
+  color: #abb4bf;
+}
+.twin strong {
+  font: bold italic 21px Arial;
+  letter-spacing: 2px;
+  color: white;
+}
+.twin em {
+  color: var(--lime);
+  font-size: 28px;
+  letter-spacing: -2px;
+  margin-right: 7px;
+}
+.twin b {
+  margin-left: auto;
+  color: var(--lime);
+  font: 11px monospace;
+  letter-spacing: 1px;
+}
+.twin svg {
+  width: 18px;
+  height: 18px;
+}
+.stage {
+  height: max(470px, calc(100svh - 350px));
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(
+    ellipse at 50% 47%,
+    #526174,
+    #202b39 39%,
+    #0b1017 75%
+  );
+}
+.world,
+.stage:after {
+  position: absolute;
+  inset: 0;
+}
+.world canvas {
+  touch-action: none;
+  cursor: grab;
+}
+.stage:after {
+  content: "";
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse, #090d1200 36%, #090d12b0 77%, #090d12),
+    linear-gradient(transparent 70%, #090d12);
+}
+.stage aside,
+.stage article,
+.stage nav {
+  position: absolute;
+  z-index: 5;
+}
+.stage aside {
+  left: 5%;
+  top: 13%;
+  pointer-events: none;
+}
+.twin small {
+  color: #a5b1c0;
+  font: 12px monospace;
+  letter-spacing: 1px;
+}
+.twin h1 {
+  font: bold italic clamp(29px, 3vw, 50px) Arial;
+  letter-spacing: -2px;
+  margin: 9px 0 4px;
+}
+.twin i,
+.twin small svg,
+.twin small span,
+.twin button[aria-pressed="true"] {
+  color: var(--lime);
+}
+.twin p {
+  color: #a6b0bc;
+  line-height: 1.5;
+}
+.twin h2 {
+  font: bold italic clamp(64px, 7vw, 120px)/1 Arial;
+  letter-spacing: -6px;
+  margin: 5vh 0 6px;
+}
+.ticks {
+  height: 12px;
+  background: repeating-linear-gradient(
+    105deg,
+    var(--lime) 0 4px,
+    transparent 4px 7px
+  );
+  margin-top: 16px;
+}
+.stage article {
+  right: 5%;
+  top: 16%;
+  display: grid;
+  gap: 4vh;
+}
+.stage article small {
+  letter-spacing: 0;
+  font: 14px Arial;
+}
+.twin h3 {
+  font-size: 31px;
+  margin: 5px 0 0 30px;
+}
+.twin sub {
+  font-size: 14px;
+  color: #9ba8b9;
+  bottom: 0;
+}
+.stage nav {
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 1px solid #333e49;
+  border-radius: 40px;
+  padding: 6px 12px 6px 18px;
+  background: #10151de6;
+  gap: 4px;
+  color: #afbac8;
+}
+.stage nav > svg {
+  margin-right: 8px;
+}
+.twin button {
+  padding: 10px 15px;
+  border-radius: 24px;
+  font-weight: 500;
+}
+.twin button:hover {
+  background: #2a3441;
+}
+.twin button.on,
+.twin .action {
+  background: var(--lime);
+  color: #101807;
+  font-weight: bold;
+}
+.twin footer {
+  margin: 0 4%;
+  padding: 25px 3%;
+  background: linear-gradient(120deg, #151c25, #0e131a);
+  border: 1px solid #2c3540;
+  border-radius: 20px;
+  gap: 5%;
+}
+.analysis {
+  width: 40%;
+}
+.twin h4 {
+  font-size: clamp(20px, 2vw, 32px);
+  letter-spacing: -0.7px;
+  margin: 16px 0 6px;
+  color: var(--signal);
+}
+.twin .action {
+  margin-top: 18px;
+  border-radius: 9px;
+  padding: 12px 18px;
+}
+.twin .action:hover {
+  background: #defc9d;
+}
+.graph {
+  flex: 1;
+  position: relative;
+}
+.graph small,
+.graph div {
+  justify-content: space-between;
+}
+.graph svg {
+  width: 100%;
+  height: 115px;
+  margin: 10px 0;
+}
+.graph label {
+  position: absolute;
+  top: 44px;
+  right: 0;
+  color: #ff967c;
+  font: 11px monospace;
+}
+.graph div,
+.twin address {
+  color: #8593a3;
+  font: 11px monospace;
+}
+.twin address {
+  text-align: center;
+  padding: 12px;
+}
+.pin {
+  white-space: nowrap;
+  color: white;
+  background: #0b121cea;
+  border: 1px solid #baff57;
+  padding: 7px 12px;
+  border-radius: 5px;
+  transform: translateY(-70px);
+  pointer-events: none;
+}
+.pin:after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  height: 55px;
+  border-left: 1px solid #baff57;
+}
+.p2 {
+  transform: translateY(70px);
+}
+.p2:after {
+  top: auto;
+  bottom: 100%;
+}
+@media (max-width: 760px) {
+  .twin header {
+    gap: 8px;
+    height: 55px;
+  }
+  .twin header span,
+  .ticks,
+  .stage nav > svg {
+    display: none;
+  }
+  .twin strong {
+    font-size: 15px;
+  }
+  .twin b {
+    font-size: 9px;
+    letter-spacing: 0;
+  }
+  .stage {
+    height: 485px;
+  }
+  .world {
+    inset: 55px 0 0;
+  }
+  .stage aside {
+    top: 5%;
+  }
+  .twin h2 {
+    font-size: 40px;
+    letter-spacing: -2px;
+    margin: 10px 0 0;
+  }
+  .stage article {
+    top: 6%;
+    gap: 9px;
+  }
+  .stage article small {
+    font-size: 11px;
+    gap: 4px;
+  }
+  .twin h3 {
+    font-size: 17px;
+    margin: 0 0 0 22px;
+  }
+  .twin button {
+    padding: 9px 7px;
+    font-size: 12px;
+  }
+  .stage nav {
+    padding: 4px;
+    gap: 1px;
+  }
+  .twin footer {
+    display: block;
+    padding: 20px;
+  }
+  .analysis {
+    width: 100%;
+  }
+  .graph {
+    margin-top: 22px;
+  }
+  .graph small {
+    font-size: 10px;
+    letter-spacing: 0;
+  }
+  .twin address {
+    font-size: 9px;
+  }
+}
