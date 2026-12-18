@@ -1,4 +1,7 @@
 "use client";
+import Link from "next/link";
+import { useTwin } from "./Twin";
+import { stage } from "../lib/thermal.mjs";
 import dynamic from "next/dynamic";
 import { useRef, useEffect, useState } from "react";
 import {
@@ -32,11 +35,9 @@ const directions = {
 };
 const views = ["Chase", "Hood", "Quarter", "Engine"];
 export default function Home() {
-  const game = useRef({ car: start(), view: 0, paused: false }),
-    keys = useRef({}),
-    audio = useRef();
-  const [c, report] = useState(start),
-    [info, show] = useState(false),
+  const { game, keys, log, sample: c, report } = useTwin();
+  const audio = useRef();
+  const [info, show] = useState(false),
     [, draw] = useState(0);
   const g = game.current;
   function sound() {
@@ -63,6 +64,7 @@ export default function Home() {
     else if (k === "pause") g.paused = !g.paused;
     else if (k === "reset") {
       g.car = start();
+      log.current = [];
       g.paused = false;
       g.view = 0;
       g.eye = g.prev = null;
@@ -106,7 +108,6 @@ export default function Home() {
     const release = (e) => delete keys.current[directions[e.key.toLowerCase()]];
     const blur = () => {
       keys.current = {};
-      g.paused = true;
       draw((n) => n + 1);
     };
     window.addEventListener("keydown", press);
@@ -219,6 +220,9 @@ export default function Home() {
           </div>
         ))}
       </div>
+      <Link href="/metrics" className="twLink">
+        Live metrics ↗ <span>{c.protection ? "Load cut off" : stage(c)}</span>
+      </Link>
       <section className="cluster">
         <div>
           <em>{c.mode === "D" ? "D" + c.gear : c.mode}</em>
@@ -277,7 +281,7 @@ export default function Home() {
               ? "Reset to refuel"
               : !c.on
                 ? "Start engine"
-                : "Engine heat · " + c.temp.toFixed(1) + "°C"}
+                : "Engine block · " + c.block.toFixed(1) + "°C"}
         </button>
       )}
       {info && (

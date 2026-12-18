@@ -1,0 +1,252 @@
+.twinDash {
+  --line: #27313f;
+  --muted: #a4b0bf;
+  --lime: #d9fc69;
+  background:
+    radial-gradient(ellipse at 25% 0, #182536, transparent 45%), #090e15;
+  color: #f3f7fb;
+  min-height: 100dvh;
+  font:
+    14px/1.5 Arial,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.twinDash :is(header, .line, .intro, .controls, .tabs, button, header a) {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.twinDash :is(header, .line, .intro) {
+  justify-content: space-between;
+}
+.twinDash header {
+  background: #0a1019bc;
+  border-bottom: 1px solid var(--line);
+  padding: 15px 5%;
+}
+.twinDash header strong {
+  letter-spacing: 2px;
+  font: 600 13px monospace;
+}
+.twinDash header span,
+.twinDash header a,
+.twinDash .eyebrow,
+.twinDash .normal :is(h3, svg) {
+  color: var(--lime);
+}
+.twinDash .wrap {
+  width: min(1140px, 92%);
+  margin: auto;
+  padding: 34px 0;
+}
+.twinDash h1 {
+  font-size: clamp(28px, 4vw, 42px);
+  font-weight: 600;
+  letter-spacing: -1.6px;
+}
+.twinDash svg:not(.plot svg) {
+  width: 17px;
+  height: 17px;
+}
+.twinDash small,
+.twinDash p,
+.twinDash details,
+.twinDash .reading span {
+  color: var(--muted);
+}
+.twinDash small {
+  font-size: 12px;
+}
+.twinDash .eyebrow {
+  font: 12px monospace;
+  letter-spacing: 1px;
+}
+.twinDash .eyebrow i {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  margin-right: 5px;
+}
+.twinDash button {
+  border: 1px solid #354252;
+  padding: 9px 14px;
+  border-radius: 9px;
+  background: #17202d;
+  font-size: 13px;
+  font-weight: 600;
+  justify-content: center;
+}
+.twinDash button:hover {
+  border-color: #b4c3d5;
+}
+.twinDash button.chosen {
+  background: var(--lime);
+  border-color: var(--lime);
+  color: #132109;
+}
+.twinDash button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.twinDash .controls {
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+.twinDash .kpis,
+.twinDash .matrix {
+  display: grid;
+  gap: 16px;
+  margin-top: 18px;
+  grid-template-columns: repeat(3, 1fr);
+}
+.twinDash .matrix {
+  grid-template-columns: 1.65fr 1fr;
+}
+.twinDash .systems {
+  grid-template-columns: repeat(3, 1fr);
+}
+.twinDash :is(article, section) {
+  min-width: 0;
+  background: #111925ed;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 22px;
+}
+.twinDash article {
+  background: linear-gradient(
+    125deg,
+    color-mix(in srgb, var(--accent) 7%, #111925),
+    #111925
+  );
+}
+.twinDash article small {
+  color: var(--accent);
+  font-weight: bold;
+  font-size: 14px;
+}
+.twinDash article div {
+  font-size: clamp(28px, 4vw, 44px);
+  letter-spacing: -1.5px;
+}
+.twinDash sup {
+  font-size: 0.47em;
+  letter-spacing: 0;
+  color: #bdcad9;
+  margin-left: 4px;
+}
+.twinDash .bar {
+  height: 3px;
+  border-radius: 8px;
+  background: #283545;
+  margin-top: 8px;
+}
+.twinDash .bar i {
+  display: block;
+  background: var(--accent);
+  height: 100%;
+}
+.twinDash h2 {
+  font-size: 17px;
+  font-weight: 600;
+}
+.twinDash h3 {
+  font-size: 26px;
+  letter-spacing: -0.8px;
+  font-weight: bold;
+  margin-top: 15px;
+}
+.twinDash .risk :is(svg, h3) {
+  color: #ffac6b;
+}
+.twinDash p {
+  font-size: 14px;
+  margin-top: 12px;
+}
+.twinDash .plot {
+  position: relative;
+  margin: 20px 0 24px 40px;
+  height: 190px;
+}
+.twinDash .plot svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.twinDash .plot small {
+  position: absolute;
+  right: calc(100% + 9px);
+  transform: translateY(-50%);
+}
+.twinDash .plot footer {
+  display: flex;
+  justify-content: space-between;
+  font: 12px monospace;
+  color: #aab9c8;
+  position: absolute;
+  top: 94%;
+  width: 100%;
+}
+.twinDash .plot footer span:nth-child(2) {
+  position: absolute;
+  left: 60%;
+  transform: translateX(-50%);
+}
+.twinDash .reading {
+  border-top: 1px solid var(--line);
+  margin-top: 12px;
+  padding-top: 12px;
+  display: flex;
+  justify-content: space-between;
+}
+.twinDash details {
+  margin: 25px 0;
+}
+.twinDash summary {
+  cursor: pointer;
+}
+@media (max-width: 840px) {
+  .twinDash .matrix {
+    grid-template-columns: 1fr;
+  }
+  .twinDash .intro {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .twinDash .wrap {
+    padding-top: 22px;
+  }
+  .twinDash .kpis {
+    gap: 6px;
+  }
+  .twinDash article {
+    padding: 12px 8px;
+    border-radius: 10px;
+  }
+  .twinDash article small {
+    font-size: 11px;
+  }
+  .twinDash article div {
+    font-size: clamp(21px, 6vw, 30px);
+    letter-spacing: -0.6px;
+  }
+  .twinDash sup {
+    margin-left: 1px;
+  }
+  .twinDash header strong {
+    font-size: 11px;
+    letter-spacing: 0.4px;
+  }
+  .twinDash button {
+    padding: 9px;
+    font-size: 12px;
+    gap: 5px;
+  }
+  .twinDash .controls {
+    gap: 6px;
+  }
+  .twinDash section {
+    padding: 16px;
+  }
+}

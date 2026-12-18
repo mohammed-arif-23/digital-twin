@@ -349,3 +349,35 @@
     transform: none;
   }
 }
+.race .twLink {
+  right: 3%;
+  top: 17%;
+  border-radius: 12px;
+  background: #0a101be8;
+  color: #daff54;
+  padding: 12px 16px;
+  font-weight: bold;
+}
+.race .twLink span {
+  display: block;
+  margin-top: 4px;
+  font: 12px monospace;
+  color: white;
+}
+@media (max-width: 660px) and (orientation: portrait) {
+  .race .twLink {
+    top: 29%;
+    padding: 8px 11px;
+    font-size: 13px;
+  }
+  .race .twLink span {
+    display: inline;
+    margin-left: 12px;
+  }
+}
+@media (max-height: 480px) {
+  .race .twLink {
+    top: 24%;
+    padding: 7px 10px;
+  }
+}

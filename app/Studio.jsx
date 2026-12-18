@@ -2,7 +2,7 @@ import * as T from "three";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Environment, Lightformer, useGLTF, Html } from "@react-three/drei";
 import { useMemo, Suspense, useRef } from "react";
-import { track, length, tick } from "../lib/road.mjs";
+import { track, length } from "../lib/road.mjs";
 function landscape() {
   const world = new T.Group();
   let seed = 812;
@@ -194,8 +194,7 @@ function Race({ game, keys, report }) {
   const { scene } = useGLTF("/one.glb");
   const world = useMemo(landscape, []);
   const rig = useRef(),
-    sky = useRef(),
-    elapsed = useRef(0);
+    sky = useRef();
   const car = useMemo(() => {
     const root = scene.clone(),
       wheels = [];
@@ -230,14 +229,6 @@ function Race({ game, keys, report }) {
   useFrame(({ camera, size }, dt) => {
     const g = game.current,
       c = g.car;
-    if (!g.paused) {
-      let rest = Math.min(dt, 0.15);
-      while (rest > 0) {
-        const h = Math.min(rest, 1 / 120);
-        tick(c, keys.current, h);
-        rest -= h;
-      }
-    }
     const [x, z, a] = track(c.s, c.x),
       heading = a + c.yaw;
     rig.current.position.set(x, 0.015, z);
@@ -251,7 +242,7 @@ function Race({ game, keys, report }) {
         "YXZ",
       );
     });
-    const heat = T.MathUtils.clamp((c.temp - 80) / 24, 0, 1);
+    const heat = T.MathUtils.clamp((c.block - 30) / 100, 0, 1);
     car.engine.emissive.setHSL(0.54 * (1 - heat), 1, 0.48);
     thermal.current.visible = g.view === 3;
     thermal.current.children.forEach((bank, i) => {
@@ -293,11 +284,6 @@ function Race({ game, keys, report }) {
     camera.fov = 55 + Math.min(14, Math.abs(c.v) * 0.16);
     camera.updateProjectionMatrix();
     sky.current.position.copy(camera.position);
-    elapsed.current += dt;
-    if (elapsed.current > 0.08) {
-      elapsed.current = 0;
-      report({ ...c });
-    }
   });
   return (
     <>
