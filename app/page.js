@@ -1,5 +1,5 @@
 "use client";
-import Link from "next/link";
+
 import { useTwin } from "./Twin";
 import { stage } from "../lib/thermal.mjs";
 import dynamic from "next/dynamic";
@@ -35,7 +35,7 @@ const directions = {
 };
 const views = ["Chase", "Hood", "Quarter", "Engine"];
 export default function Home() {
-  const { game, keys, log, sample: c, report } = useTwin();
+  const { game, keys, log, sample: c, report, code, relay } = useTwin();
   const audio = useRef();
   const [info, show] = useState(false),
     [, draw] = useState(0);
@@ -220,9 +220,17 @@ export default function Home() {
           </div>
         ))}
       </div>
-      <Link href="/metrics" className="twLink">
+      <a
+        target="_blank"
+        rel="noopener"
+        href={code ? "/metrics?id=" + code : "/metrics"}
+        className="twLink"
+      >
         Live metrics ↗ <span>{c.protection ? "Load cut off" : stage(c)}</span>
-      </Link>
+        <span className="pairCode">
+          {relay === "offline" ? "Tab only" : code}
+        </span>
+      </a>
       <section className="cluster">
         <div>
           <em>{c.mode === "D" ? "D" + c.gear : c.mode}</em>

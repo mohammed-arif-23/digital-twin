@@ -250,3 +250,69 @@
     padding: 16px;
   }
 }
+.twinDash .pair,
+.twinDash .motion {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 16px 0;
+}
+.twinDash .pair input {
+  width: 138px;
+  text-transform: uppercase;
+  color: white;
+  font: 15px monospace;
+  border-radius: 8px;
+  background: #0e1622;
+  border: 1px solid #38495a;
+  padding: 10px;
+}
+.twinDash .pair a,
+.twinDash .waiting a,
+.twinDash p a {
+  color: var(--lime);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.twinDash .waiting a {
+  display: inline-block;
+  margin-top: 16px;
+}
+.twinDash .motion {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  background: #121c28;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 16px 22px;
+}
+.twinDash .motion > div > div {
+  font: bold 24px monospace;
+  color: var(--lime);
+}
+.twinDash .motion small {
+  font:
+    13px Arial,
+    sans-serif;
+}
+@media (max-width: 800px) {
+  .twinDash .motion {
+    grid-template-columns: repeat(3, 1fr);
+    padding: 14px;
+    gap: 12px 4px;
+  }
+  .twinDash .motion > div > div {
+    font-size: 18px;
+  }
+  .twinDash .motion small {
+    font-size: 11px;
+  }
+  .twinDash .pair {
+    gap: 8px;
+    font-size: 12px;
+  }
+  .twinDash .pair input {
+    width: 126px;
+  }
+}

@@ -44,6 +44,12 @@ A full-stack, real-time digital twin simulator of a V8 engine-powered car. This 
 
 ---
 
+## Live monitoring
+
+Start Drive at `/`. **Live metrics** opens a paired `/metrics` tab. Return focus to Drive for keyboard input. For a second device, open `/metrics` on the same server and enter the eight-character code from Drive. Each reload of Drive creates a new code. Anyone with that code can view the simulation. Use **Run standalone test** for independent thermal experiments.
+
+The driver sends snapshots over BroadcastChannel at up to 10 Hz and to the Next.js relay at up to 5 Hz. The dashboard deduplicates frames by sequence number and freezes the last snapshot after 3.2 seconds without updates. Keep Drive in the foreground. A background browser may throttle timers. Use one persistent Next.js process for cross-device monitoring, with response buffering off for event streams. Multiple workers or serverless replicas require a shared relay.
+
 ## Architecture
 
 The browser calculates vehicle state from driver inputs. The simulator renders that state locally and sends snapshots to the telemetry API. The analytics page subscribes to process-local updates using server-sent events.
@@ -52,9 +58,9 @@ The browser calculates vehicle state from driver inputs. The simulator renders t
 flowchart TD
     Input["Driver controls"] --> Sim["Vehicle dynamics in the browser"]
     Sim --> Visual["3D scene and gauges"]
-    Sim --> Push["POST /api/telemetry/push"]
+    Sim --> Push["POST /api/telemetry"]
     Push --> Store["In-memory telemetry state"]
-    Store --> Stream["GET /api/telemetry"]
+    Store --> Stream["GET /api/telemetry?id=CODE"]
     Stream --> Analytics["Live analytics dashboard"]
 ```
 
@@ -159,8 +165,8 @@ const rpm = car.calculateRPM(speed, gear, engineRunning);
 | GET    | /api/car-state     | List car states (optionally by session) |
 | GET    | /api/car-state/:id | Get specific car state                  |
 | GET    | /api/metrics       | Aggregated performance metrics          |
-| POST   | /api/telemetry/push | Accept a live telemetry snapshot |
-| GET    | /api/telemetry | Stream snapshots to analytics with server-sent events |
+| POST   | /api/telemetry | Accept a live telemetry snapshot |
+| GET    | /api/telemetry?id=CODE | Stream snapshots to analytics with server-sent events |
 
 ### Data Model
 

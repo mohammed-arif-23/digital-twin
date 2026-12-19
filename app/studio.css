@@ -381,3 +381,7 @@
     padding: 7px 10px;
   }
 }
+.race .twLink .pairCode {
+  color: #daff54;
+  letter-spacing: 1px;
+}
